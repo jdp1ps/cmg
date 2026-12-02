@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cmg Product Brief</title>
+<style>
+:root{--bg:#f7f6f2;--card:#ffffff;--ink:#1c1d21;--muted:#5d6068;--line:#e2e0d8;--accent:#2f5bd3;--accent-soft:#e8eefc;--warn:#9a5b00;--warn-soft:#fdf2e1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15161a;--card:#1e2026;--ink:#eceef2;--muted:#a3a7b1;--line:#30333b;--accent:#8aa8ff;--accent-soft:#232c45;--warn:#f0b35a;--warn-soft:#3a2d18}}
+:root[data-theme="dark"]{--bg:#15161a;--card:#1e2026;--ink:#eceef2;--muted:#a3a7b1;--line:#30333b;--accent:#8aa8ff;--accent-soft:#232c45;--warn:#f0b35a;--warn-soft:#3a2d18}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 16px 64px}
+header.mast{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:28px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pill{border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--card)}
+.pill.final{color:var(--accent);border-color:var(--accent)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:14px 0 6px;letter-spacing:-.02em}
+.tag{color:var(--muted);font-size:19px;margin:0}
+.lead{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:6px;padding:22px 24px;margin-bottom:32px}
+.lead h2{margin-top:0}
+.lead p{margin:0 0 12px}.lead p:last-child{margin:0}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.card.wide{grid-column:1/-1}
+ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.flow{width:100%;height:auto;margin-top:14px}
+.flow rect{fill:var(--bg);stroke:var(--line)}
+.flow .hi{fill:var(--accent-soft);stroke:var(--accent)}
+.flow text{fill:var(--ink);font:13px system-ui,sans-serif}
+.flow .sub{fill:var(--muted);font-size:11px}
+.flow path{stroke:var(--muted);fill:none;stroke-width:1.5}
+.flow .arrow{fill:var(--muted);stroke:none}
+.sc{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.sc b.id{flex:none;background:var(--accent);color:var(--bg);border-radius:4px;padding:1px 7px;font-size:13px}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.scope{grid-template-columns:1fr}}
+.scope h3{font-size:15px;margin:0 0 6px}
+.out li{color:var(--muted)}
+footer.oq{margin-top:28px;background:var(--warn-soft);border-radius:8px;padding:20px 22px}
+footer.oq h2{color:var(--warn)}
+code{font-size:14px;background:var(--bg);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="meta"><span class="pill">Product brief</span><span class="pill final">Final</span><span class="pill">2 December 2026</span></div>
+  <h1>cmg: Collaborative Mockup Generator</h1>
+  <p class="tag">From paper drafts to clickable mockups, within the same workshop session.</p>
+</header>
+
+<section class="lead" aria-labelledby="sum">
+  <h2 id="sum">Executive summary</h2>
+  <p>cmg turns photos of hand-drawn mockups into interactive mockups during a design workshop, so groups can test and share their ideas before the session ends. Groups upload photos of their paper drafts. A facilitator runs Claude on a laptop to generate clickable mockups from them, and every participant browses and tests all groups' results in a shared gallery.</p>
+  <p>The first users are the CRISalid project team and the people from several universities it brings together in ideation workshops for a new app, CRISalid labo. Today their paper drafts can't be clicked through or shared with other groups during the session. Nothing in cmg is specific to CRISalid, so other projects can run the same kind of workshop with it.</p>
+  <p>The first version is small: an upload page, a gallery page and two shared directories. There are no accounts, and the app makes no model calls. A session succeeds when every group has tested at least one of its mockups before it ends.</p>
+</section>
+
+<div class="grid">
+  <section class="card" aria-labelledby="pb">
+    <h2 id="pb">Problem</h2>
+    <p>The CRISalid project team runs ideation workshops that bring together people from several universities to shape a new app, CRISalid labo. Groups sketch mockups by hand. Paper drafts can't be clicked through, so groups can't test their ideas or share them with the other groups while the session is still running. Mockups built after the workshop arrive too late to feed back into the discussion.</p>
+  </section>
+
+  <section class="card" aria-labelledby="who">
+    <h2 id="who">Who it serves</h2>
+    <ul>
+      <li><b>Primary: workshop participants.</b> Staff from several universities working in groups during CRISalid labo ideation sessions. Success for them: they click through a mockup of their own idea and see the other groups' ideas before the session ends.</li>
+      <li><b>Secondary: the facilitator.</b> Runs the session and starts generation by hand on the laptop. Needs each submission's photos and comment in a predictable place.</li>
+      <li><b>Later:</b> teams on other projects running the same kind of workshop.</li>
+    </ul>
+  </section>
+
+  <section class="card wide" aria-labelledby="sol">
+    <h2 id="sol">Solution</h2>
+    <p>A web app (Next.js, MUI, French and English, RGAA-accessible) used only during short workshop sessions.</p>
+    <svg class="flow" viewBox="0 0 960 150" role="img" aria-label="Flow: a group uploads photos on the upload page, files go to the uploads directory, the facilitator runs Claude on a laptop, mockups are written to the mockups directory, and everyone browses them in the gallery.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="hi" x="4" y="30" width="160" height="80" rx="8"/><text x="84" y="64" text-anchor="middle">Upload page</text><text class="sub" x="84" y="84" text-anchor="middle">1–10 photos · group · comment</text>
+      <rect x="203" y="30" width="160" height="80" rx="8"/><text x="283" y="64" text-anchor="middle">uploads/</text><text class="sub" x="283" y="84" text-anchor="middle">one folder per submission</text>
+      <rect x="402" y="30" width="160" height="80" rx="8"/><text x="482" y="64" text-anchor="middle">Claude on laptop</text><text class="sub" x="482" y="84" text-anchor="middle">started by facilitator</text>
+      <rect x="601" y="30" width="160" height="80" rx="8"/><text x="681" y="64" text-anchor="middle">mockups/</text><text class="sub" x="681" y="84" text-anchor="middle">generated output</text>
+      <rect class="hi" x="800" y="30" width="156" height="80" rx="8"/><text x="878" y="64" text-anchor="middle">Gallery page</text><text class="sub" x="878" y="84" text-anchor="middle">mockups · photos · state</text>
+      <path d="M164 70H201" marker-end="url(#a)"/><path d="M363 70H400" marker-end="url(#a)"/><path d="M562 70H599" marker-end="url(#a)"/><path d="M761 70H798" marker-end="url(#a)"/>
+      <text class="sub" x="482" y="136" text-anchor="middle">Both directories are mounted on the laptop · the app never calls a model</text>
+    </svg>
+    <ul style="margin-top:14px">
+      <li><b>Upload page:</b> a group submits 1 to 10 photos of its hand-made drafts, gives its group name and may add a comment or statement of intent (max 1024 characters). A group can submit several times.</li>
+      <li><b>Storage:</b> two writable directories. Uploads go in one, with a subdirectory per group submission. Generated mockups go in the other.</li>
+      <li><b>Generation:</b> both directories are mounted locally on a laptop where a Claude instance reads the uploads and writes the interactive mockups back to the server's generation directory.</li>
+      <li><b>Mockup format:</b> each mockup is static HTML, deployable as a static asset with no server-side language interpreter.</li>
+      <li><b>Gallery page:</b> participants browse and test their own group's mockups and every other group's, see each submission's original draft photos, and see each submission's state (waiting, generating, ready).</li>
+      <li><b>No accounts, no protection:</b> the app is open while it runs. A group is just the name typed into the form, and submissions with the same name belong to the same group. Each submission gets its own subdirectory and its own mockup.</li>
+    </ul>
+  </section>
+
+  <section class="card wide" aria-labelledby="diff">
+    <h2 id="diff">What makes it different</h2>
+    <p>Main alternatives: keep drafts on paper, have a designer build mockups after the workshop, or let each group prompt a generation tool on its own.</p>
+    <ul>
+      <li><b>Within the session:</b> groups test mockups of their own ideas while they are still in the room. Paper can't be tested, and mockups built after the workshop arrive once the discussion is over.</li>
+      <li><b>Shared, not individual:</b> every group's mockups land in one gallery, so groups test each other's ideas. Individual prompting leaves each result in someone's own account.</li>
+      <li><b>Nothing to set up:</b> participants need no account, no tool and no prompting skills. They type a group name and upload photos. The facilitator handles generation.</li>
+      <li><b>On-brand mockups:</b> Claude builds them with the project's design kit (<code>src/ds/</code>), so they already look like the target app.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="sc">
+    <h2 id="sc">Success criteria</h2>
+    <div class="sc"><b class="id">SC-1</b><span><b>Every group tests:</b> every group has tested at least one of its own mockups before the session ends.</span></div>
+    <div class="sc"><b class="id">SC-2</b><span><b>Clean submissions:</b> every submission (1–10 photos, group name, optional comment) lands in its own subdirectory with nothing lost.</span></div>
+    <p style="margin:0;color:var(--muted)"><b>Stop signal:</b> if mockups regularly arrive too late for groups to test them in the session, the tool isn't working.</p>
+  </section>
+
+  <section class="card" aria-labelledby="scope">
+    <h2 id="scope">Scope: first version</h2>
+    <div class="scope">
+      <div><h3>In</h3><ul><li>Upload page</li><li>Gallery page: mockups, original draft photos, submission state</li><li>Two shared directories (uploads per submission; generated mockups)</li><li>French and English UI</li><li>RGAA accessibility</li></ul></div>
+      <div class="out"><h3>Out</h3><ul><li>User accounts, authentication or any access protection</li><li>Automatic generation</li><li>Model or generation code in the app</li><li>Archiving after the session (done by hand)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card wide" aria-labelledby="vis">
+    <h2 id="vis">Vision</h2>
+    <p style="margin:0">A standard tool for any team that runs co-design workshops, starting with other CRISalid apps, so that sketching on paper and testing mockups happen in the same session.</p>
+  </section>
+</div>
+
+<footer class="oq" aria-labelledby="oq">
+  <h2 id="oq">Open question for the next step</h2>
+  <ul>
+    <li>How does the gallery match each mockup to its submission and group, and how does it learn a submission's state (waiting, generating, ready), given the facilitator starts generation by hand?</li>
+  </ul>
+  <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">Assumption: SC-2 was proposed during drafting and accepted with the rest of the brief, not stated separately.</p>
+</footer>
+</main>
+</body>
+</html>
